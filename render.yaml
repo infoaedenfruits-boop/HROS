@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: n8n
+    env: docker
+    plan: free  # or starter / standard for production
+    dockerfilePath: ''
+    image:
+      url: n8nio/n8n:latest
+    envVars:
+      - key: N8N_HOST
+        value: n8n.onrender.com   # update after first deploy if needed
+      - key: N8N_PORT
+        value: 5678
+      - key: N8N_PROTOCOL
+        value: https
+      - key: WEBHOOK_URL
+        value: https://n8n.onrender.com/
+      - key: N8N_ENCRYPTION_KEY
+        generateValue: true
+    disk:
+      name: n8n-data
+      mountPath: /home/node/.n8n
+      sizeGB: 1
+    healthCheckPath: /
+    autoDeploy: true
+
+databases:
+  - name: n8n-db
+    plan: free
